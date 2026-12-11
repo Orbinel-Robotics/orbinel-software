@@ -4,6 +4,5 @@ studio/installer/
 dist/
 .DS_Store
 *.log
-ruvector.db
-.claude-flow/
 .env
+*.db

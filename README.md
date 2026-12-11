@@ -31,7 +31,7 @@ npm start
 ## Good to know
 - Code comments and the interface are mostly in Italian; English translations are welcome.
 - `studio/app/js/cinematica.js` and `scena.js` are copies of the ones in `motion/js/`. If you fix the kinematics, fix both.
-- The `.orb` program format is specified in the robot repository (coming soon).
+- The `.orb` program format is specified in the [kheiron](https://github.com/Orbinel-Robotics/kheiron/blob/main/docs/controller-kheiron.md) repository.
 - **Safety:** anything that sends commands to the real robot must respect joint limits and must never bypass the hardware emergency stop.
 
 ## Contributing
