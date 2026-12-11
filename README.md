@@ -38,7 +38,7 @@ npm start
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Security problems: see [SECURITY.md](SECURITY.md).
 
 ## License
-Code: [MIT](LICENSE). Third-party libraries keep their own licenses: [three.js](https://github.com/mrdoob/three.js) (MIT) in `motion/lib` and `studio/app/lib`, manifold-3d (Apache-2.0) in `parts/lib`.
+Code: [MIT](LICENSE). Third-party libraries keep their own licenses: [three.js](https://github.com/mrdoob/three.js) (MIT) in `motion/lib` and `studio/app/lib`, manifold-3d (Apache-2.0) in `parts/lib`. `servo.stl` is a simplified display model of the Feetech STS3215 servo, used only to show the servos in the 3D view.
 
 The names **Orbinel**, **Kheiron**, **Orbinel Motion**, **Orbinel Studio** and the Orbinel logo and icons are not covered by the MIT license: you may use and modify the code, but not the names or the logo to present your work as ours.
 
