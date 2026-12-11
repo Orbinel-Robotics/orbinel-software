@@ -1,0 +1,123 @@
+{
+  "formato": "orbinel-studio",
+  "versione": 1,
+  "nome": "presa-e-deposito",
+  "robot": "kheiron-6",
+  "punti": [
+    {
+      "nome": "P1",
+      "q": [
+        30,
+        20,
+        -40,
+        0,
+        20,
+        0
+      ],
+      "pinza": 12
+    },
+    {
+      "nome": "P2",
+      "q": [
+        30,
+        20,
+        -40,
+        0,
+        20,
+        0
+      ],
+      "pinza": 18
+    },
+    {
+      "nome": "P3",
+      "q": [
+        30,
+        35,
+        -45,
+        0,
+        10,
+        0
+      ],
+      "pinza": 18
+    },
+    {
+      "nome": "P4",
+      "q": [
+        -30,
+        20,
+        -40,
+        0,
+        20,
+        0
+      ],
+      "pinza": 8
+    }
+  ],
+  "passi": [
+    {
+      "id": "d45nf3ga",
+      "tipo": "velocita",
+      "valore": 50
+    },
+    {
+      "id": "ct2no8ld",
+      "tipo": "home"
+    },
+    {
+      "id": "nota1",
+      "tipo": "commento",
+      "testo": "Esempio: prende un pezzo da destra e lo posa a sinistra, due volte"
+    },
+    {
+      "id": "ixv92a4u",
+      "tipo": "ptp",
+      "punto": "P1",
+      "v": null
+    },
+    {
+      "id": "e9fhsc0j",
+      "tipo": "pinza",
+      "mm": 18
+    },
+    {
+      "id": "aurr1c95",
+      "tipo": "ripeti",
+      "volte": 2,
+      "passi": [
+        {
+          "id": "phagpbq9",
+          "tipo": "ptp",
+          "punto": "P2",
+          "v": null
+        },
+        {
+          "id": "apzv5bp2",
+          "tipo": "lin",
+          "punto": "P3",
+          "v": 20
+        },
+        {
+          "id": "kg90nn5q",
+          "tipo": "pinza",
+          "mm": 8
+        },
+        {
+          "id": "shonpqfm",
+          "tipo": "attesa",
+          "secondi": 1
+        },
+        {
+          "id": "ftp3nxyr",
+          "tipo": "ptp",
+          "punto": "P4",
+          "v": null
+        },
+        {
+          "id": "929kfhkt",
+          "tipo": "pinza",
+          "mm": 18
+        }
+      ]
+    }
+  ]
+}

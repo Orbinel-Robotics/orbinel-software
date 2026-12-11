@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Orbinel Studio</title>
+<style>
+:root {
+  --sfondo: #0B0D10;
+  --pannello: #121519;
+  --riga: #1A1E24;
+  --bordo: #262B33;
+  --testo: #F2F1EC;
+  --tenue: #8A94A3;
+  --accento: #FF6B2C;
+  --rosso: #E5484D;
+  --rosso-tenue: #3A1618;
+  --evidenza: #2B2116;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 400 13px/1.5 -apple-system, system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 320px 1fr 304px;
+  grid-template-rows: 48px 1fr 56px;
+  grid-template-areas: "testa testa testa" "sinistra vista destra" "piede piede piede";
+  user-select: none;
+}
+strong, h2, button, label.voce { font-weight: 600; }
+.tenue { color: var(--tenue); }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.spazio { flex: 1; }
+.nascosto { display: none !important; }
+
+button {
+  font: inherit; font-weight: 600;
+  height: 32px; padding: 0 16px;
+  border-radius: 8px; border: 1px solid var(--bordo);
+  background: var(--riga); color: var(--testo); cursor: pointer;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) { border-color: #3A414C; }
+button:disabled { opacity: .35; cursor: default; }
+button.primario { background: var(--accento); border-color: var(--accento); color: #0B0D10; }
+button.piccolo { height: 24px; padding: 0 8px; font-size: 12px; border-radius: 8px; }
+input, select {
+  font: inherit; color: var(--testo); background: var(--sfondo);
+  border: 1px solid var(--bordo); border-radius: 8px; height: 32px; padding: 0 8px; min-width: 0;
+  user-select: text;
+}
+input:focus, select:focus { outline: none; border-color: var(--accento); }
+input[type=range] { height: 24px; padding: 0; border: none; background: none; accent-color: var(--accento); }
+input[type=checkbox] { height: auto; accent-color: var(--accento); }
+
+header {
+  grid-area: testa;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 16px 0 88px;               /* spazio per i pulsanti della finestra */
+  border-bottom: 1px solid var(--bordo);
+  -webkit-app-region: drag;
+}
+header > * { -webkit-app-region: no-drag; }
+header .marchio { display: flex; align-items: center; gap: 8px; font-weight: 600; -webkit-app-region: drag; }
+header .marchio img { width: 20px; height: 20px; border-radius: 4px; }
+#nomeProgramma { width: 240px; margin-left: 16px; }
+
+aside { background: var(--pannello); overflow: auto; display: flex; flex-direction: column; }
+aside.sinistra { grid-area: sinistra; border-right: 1px solid var(--bordo); }
+aside.destra { grid-area: destra; border-left: 1px solid var(--bordo); }
+section { padding: 16px; border-bottom: 1px solid var(--bordo); display: flex; flex-direction: column; gap: 8px; }
+h2 { font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.fila { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+#albero { flex: 1; overflow: auto; padding: 8px 0; min-height: 160px; outline: none; }
+.passo {
+  display: flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 16px; cursor: pointer; border-left: 2px solid transparent;
+}
+.passo:hover { background: var(--riga); }
+.passo.scelto { background: var(--evidenza); border-left-color: var(--accento); }
+.passo.attivo .tipo { color: var(--accento); }
+.passo .tipo { width: 64px; flex: none; font-weight: 600; }
+.passo .dettaglio { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.passo.errore .dettaglio { color: var(--rosso); }
+.passo .segno { width: 8px; height: 8px; border-radius: 50%; background: var(--rosso); flex: none; }
+.passo.fine { color: var(--tenue); cursor: default; height: 24px; }
+.passo.fine:hover { background: none; }
+.comandi-albero { padding: 8px 16px; border-top: 1px solid var(--bordo); }
+#proprieta { border-top: 1px solid var(--bordo); }
+#proprieta:empty { display: none; }
+.campo { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; }
+.campo label { color: var(--tenue); }
+.nota { color: var(--tenue); font-size: 12px; }
+.nota.errore { color: var(--rosso); }
+
+main { grid-area: vista; position: relative; min-width: 0; }
+#vista3d { position: absolute; inset: 0; }
+.sovrapposto { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; }
+.suggerimento { position: absolute; left: 16px; bottom: 16px; color: var(--tenue); font-size: 12px; pointer-events: none; }
+#caricamento { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); }
+
+.giunto { display: grid; grid-template-columns: 72px 1fr 64px; gap: 8px; align-items: center; }
+.giunto label { color: var(--tenue); }
+.giunto input[type=number] { height: 24px; text-align: right; }
+.coord { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.coord label { display: flex; flex-direction: column; gap: 4px; color: var(--tenue); min-width: 0; }
+.coord input, .coord button { width: 100%; }
+aside.destra { overflow-x: hidden; }
+.jog { display: grid; grid-template-columns: 32px 1fr 1fr; gap: 8px; align-items: center; }
+.jog button { height: 32px; padding: 0; }
+.punto { display: flex; align-items: center; gap: 8px; height: 32px; }
+.punto .nome { width: 40px; font-weight: 600; }
+.punto .dove { flex: 1; min-width: 0; color: var(--tenue); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+footer {
+  grid-area: piede;
+  display: flex; align-items: center; gap: 16px; padding: 0 16px;
+  border-top: 1px solid var(--bordo); background: var(--pannello);
+}
+#tempo { flex: 1; max-width: 480px; }
+#tempoTesto { width: 112px; font-variant-numeric: tabular-nums; }
+#rigaOrb { width: 280px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#controllo { cursor: pointer; }
+#controllo.male { color: var(--rosso); }
+#problemi {
+  position: fixed; right: 16px; bottom: 72px; width: 440px; max-height: 50vh; overflow: auto;
+  background: var(--pannello); border: 1px solid var(--rosso); border-radius: 8px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 10; user-select: text;
+}
+#problemi .voce { cursor: pointer; }
+#problemi .voce:hover { color: var(--accento); }
+#avviso {
+  position: fixed; left: 50%; top: 64px; transform: translateX(-50%);
+  background: var(--riga); border: 1px solid var(--bordo); border-radius: 8px; padding: 8px 16px; z-index: 20;
+  max-width: 640px;
+}
+#avviso.male { border-color: var(--rosso); }
+</style>
+</head>
+<body>
+<header>
+  <div class="marchio"><img src="icona-512.png" alt="">Orbinel Studio</div>
+  <input id="nomeProgramma" spellcheck="false" title="Nome del programma: diventa il nome del file">
+  <span id="statoFile" class="tenue"></span>
+  <div class="spazio"></div>
+  <button id="bNuovo">Nuovo</button>
+  <button id="bApri">Apri</button>
+  <button id="bSalva">Salva</button>
+  <button id="bEsporta" class="primario">Esporta .orb</button>
+</header>
+
+<aside class="sinistra">
+  <section>
+    <h2>Programma <span class="tenue" id="riassunto"></span></h2>
+    <div class="fila" id="aggiungi">
+      <button class="piccolo" data-nuovo="ptp" title="Movimento ai giunti verso un nuovo punto nella posizione attuale">+ PTP</button>
+      <button class="piccolo" data-nuovo="lin" title="Movimento in linea retta verso un nuovo punto nella posizione attuale">+ LIN</button>
+      <button class="piccolo" data-nuovo="pinza" title="Apertura della pinza (quella attuale)">+ Pinza</button>
+      <button class="piccolo" data-nuovo="attesa">+ Attesa</button>
+      <button class="piccolo" data-nuovo="velocita">+ Velocità</button>
+      <button class="piccolo" data-nuovo="ripeti">+ Ripeti</button>
+      <button class="piccolo" data-nuovo="home">+ Home</button>
+      <button class="piccolo" data-nuovo="commento">+ Nota</button>
+    </div>
+  </section>
+  <div id="albero" tabindex="0"></div>
+  <div class="comandi-albero fila">
+    <button class="piccolo" id="bSu" title="Sposta su (⌥↑)">Su</button>
+    <button class="piccolo" id="bGiu" title="Sposta giù (⌥↓)">Giù</button>
+    <button class="piccolo" id="bDentro" title="Metti dentro il Ripeti sopra (Tab)">Dentro</button>
+    <button class="piccolo" id="bFuori" title="Porta fuori dal Ripeti (⇧Tab)">Fuori</button>
+    <button class="piccolo" id="bDuplica" title="Duplica (⌘D)">Duplica</button>
+    <div class="spazio"></div>
+    <button class="piccolo" id="bElimina" title="Elimina (⌫)">Elimina</button>
+  </div>
+  <section id="proprieta"></section>
+</aside>
+
+<main>
+  <div id="vista3d"></div>
+  <div id="caricamento">Caricamento del robot…</div>
+  <div class="sovrapposto">
+    <button class="piccolo" data-vista="prospettiva">Prospettiva</button>
+    <button class="piccolo" data-vista="fronte">Fronte</button>
+    <button class="piccolo" data-vista="lato">Lato</button>
+    <button class="piccolo" data-vista="alto">Alto</button>
+  </div>
+  <div class="suggerimento">Maiusc + clic sul piano o su un punto: porta lì la pinza</div>
+</main>
+
+<aside class="destra">
+  <section>
+    <h2>Robot <span class="tenue" id="nomeRobot"></span><span class="spazio"></span><button class="piccolo" id="bHome">Home</button></h2>
+    <div id="giunti"></div>
+  </section>
+  <section>
+    <h2>Pinza nello spazio</h2>
+    <div class="coord">
+      <label>X mm<input type="number" id="cx" step="1"></label>
+      <label>Y mm<input type="number" id="cy" step="1"></label>
+      <label>Z mm<input type="number" id="cz" step="1"></label>
+      <label>Inclinazione<input type="number" id="ci" step="1" title="0 = orizzontale, -90 = verso il basso"></label>
+      <label>Rotazione<input type="number" id="cr" step="1"></label>
+      <label>&nbsp;<button id="bVai">Vai</button></label>
+    </div>
+    <div class="nota" id="notaPosa"></div>
+    <div class="fila">
+      <span class="tenue">Passo</span>
+      <select id="passoJog"><option>1</option><option selected>5</option><option>10</option><option>50</option></select>
+      <span class="tenue">mm, l'orientamento resta uguale</span>
+    </div>
+    <div class="jog">
+      <strong>X</strong><button data-jog="0,-1">−</button><button data-jog="0,1">+</button>
+      <strong>Y</strong><button data-jog="1,-1">−</button><button data-jog="1,1">+</button>
+      <strong>Z</strong><button data-jog="2,-1">−</button><button data-jog="2,1">+</button>
+    </div>
+  </section>
+  <section>
+    <h2>Punti <span class="tenue" id="numeroPunti"></span></h2>
+    <div id="punti"></div>
+  </section>
+</aside>
+
+<footer>
+  <button id="bSimula" class="primario">Simula</button>
+  <input type="range" id="tempo" min="0" max="1" step="0.01" value="0">
+  <span id="tempoTesto" class="tenue">0,0 / 0,0 s</span>
+  <span id="rigaOrb" class="mono tenue"></span>
+  <label class="tenue"><input type="checkbox" id="cPercorso" checked> Percorso</label>
+  <div class="spazio"></div>
+  <span id="controllo"></span>
+</footer>
+
+<div id="problemi" class="nascosto"></div>
+<div id="avviso" class="nascosto"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="robot/kheiron-6/robot.js"></script>
+<script src="js/avvio.js"></script>
+<script src="js/cinematica.js"></script>
+<script src="js/scena.js"></script>
+<script src="js/vista.js"></script>
+<script src="js/orb.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>

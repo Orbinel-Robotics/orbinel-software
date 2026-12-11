@@ -1,0 +1,70 @@
+{
+  "name": "orbinel-studio",
+  "productName": "Orbinel Studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orbinel Studio: offline programming for Kheiron and .orb program export",
+  "author": "Orbinel Robotics",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron main.cjs",
+    "installer": "electron-builder --mac --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "it.orbinel.studio",
+    "productName": "Orbinel Studio",
+    "copyright": "© 2026 Orbinel Robotics",
+    "directories": {
+      "output": "../installer-tmp",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "icona-512.png",
+      "js/**",
+      "lib/**",
+      "robot/**/*.js",
+      "robot/**/*.stl"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "identity": "-",
+      "artifactName": "Orbinel-Studio-${version}-Mac.dmg"
+    },
+    "dmg": {
+      "title": "Orbinel Studio ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Orbinel-Studio-${version}-Windows-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Orbinel Studio"
+    }
+  },
+  "license": "MIT"
+}

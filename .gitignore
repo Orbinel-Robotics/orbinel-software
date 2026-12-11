@@ -1,0 +1,9 @@
+node_modules/
+studio/installer-tmp/
+studio/installer/
+dist/
+.DS_Store
+*.log
+ruvector.db
+.claude-flow/
+.env
